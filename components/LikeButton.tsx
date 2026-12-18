@@ -38,7 +38,7 @@ export default function LikeButton({
         disabled={enCours}
         aria-pressed={etat.liked}
         className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
-          etat.liked ? "border-accent bg-accent text-white" : "border-line-strong bg-surface hover:border-accent"
+          etat.liked ? "border-accent bg-accent text-canvas" : "border-line-strong bg-surface hover:border-accent"
         }`}
       >
         <span aria-hidden>{etat.liked ? "♥" : "♡"}</span>

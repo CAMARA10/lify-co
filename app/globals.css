@@ -4,20 +4,21 @@
 @import "@fontsource/barlow-condensed/700.css";
 
 :root {
-  /* Palette Lify&Co (bêta 2) : bleu marine, crème, corail. Le corail se pose en aplat (fond) avec texte marine :
-     jamais en texte sur crème (contraste insuffisant). --thread = corail foncé, réservé au texte d'alerte. */
-  --canvas: #f3ede0;
-  --surface: #fbf8f1;
+  /* Palette Lify&Co (bêta 3) : fond bleu marine, texte crème, corail pour faire ressortir.
+     Corail sur marine : 5,2:1 (texte et liens OK). Un aplat corail porte du texte marine (jamais du blanc).
+     Crème sur marine 13,7:1 ; gris doux sur marine 8:1 ; --thread = corail clair pour le texte d'alerte. */
+  --canvas: #14213d;
+  --surface: #1b2b4d;
 
-  --ink: #14213d;
-  --ink-soft: #565f73;
-  --line: #ddd5c3;
-  --line-strong: #b8ae98;
+  --ink: #f3ede0;
+  --ink-soft: #b7bdcb;
+  --line: #2f4068;
+  --line-strong: #4d5f88;
 
-  --accent: #14213d;
-  --accent-soft: #e8e0ce;
+  --accent: #ff5a4e;
+  --accent-soft: #263a64;
   --coral: #ff5a4e;
-  --thread: #c23a30;
+  --thread: #ff8c82;
 }
 
 @theme inline {
@@ -33,6 +34,10 @@
   --color-coral: var(--coral);
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
@@ -104,8 +109,8 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
+  border: 1.5px solid var(--coral);
+  background: var(--coral);
   color: var(--canvas);
   padding: 0.65rem 1.25rem;
   font-size: 0.75rem;
@@ -117,9 +122,9 @@ h3 {
   cursor: pointer;
 }
 .btn:hover {
-  background: var(--coral);
-  border-color: var(--coral);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -127,6 +132,7 @@ h3 {
 }
 .btn--ghost {
   background: transparent;
+  border-color: var(--line-strong);
   color: var(--ink);
 }
 .btn--ghost:hover {
@@ -152,13 +158,33 @@ h3 {
 }
 .lify-pin--actif {
   background: var(--coral);
-  color: var(--ink);
+  color: var(--canvas);
   transform: scale(1.2);
 }
 
-/* Fond de carte désaturé et légèrement chaud : laisse ressortir les repères marine et corail */
+/* Carte sombre, teintée marine : les repères crème et corail ressortent */
+.leaflet-container {
+  background: var(--canvas) !important;
+}
 .leaflet-tile-pane {
-  filter: grayscale(1) sepia(0.18) contrast(1.05);
+  filter: grayscale(1) invert(1) brightness(0.78) contrast(1.05);
+}
+.leaflet-control-attribution {
+  background: rgb(20 33 61 / 0.85) !important;
+  color: var(--ink-soft) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--ink) !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.leaflet-bar a:hover {
+  background: var(--coral);
+  color: var(--canvas);
 }
 
 /* Carrousel de photos (fiche couturier) */
@@ -168,9 +194,9 @@ h3 {
 .carrousel-fleche {
   position: absolute; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  background: rgba(251,248,241,.94); color: var(--ink); border: 1px solid var(--ink);
+  background: rgba(20,33,61,.92); color: var(--ink); border: 1px solid var(--ink);
   font-size: 1rem; cursor: pointer; transition: background .15s, opacity .15s;
 }
-.carrousel-fleche:hover:not(:disabled) { background: var(--coral); color: var(--ink); }
+.carrousel-fleche:hover:not(:disabled) { background: var(--coral); border-color: var(--coral); color: var(--canvas); }
 .carrousel-fleche:disabled { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .carrousel-piste { scroll-behavior: auto; } }

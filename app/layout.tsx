@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <nav className="flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
               <Link href="/" className="hover:text-ink">Villes</Link>
-              <Link href="/pro" className="border border-ink px-3 py-2 text-ink transition-colors hover:bg-ink hover:text-white">
+              <Link href="/pro" className="border border-ink px-3 py-2 text-ink transition-colors hover:bg-ink hover:text-canvas">
                 Espace couturier
               </Link>
             </nav>

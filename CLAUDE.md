@@ -110,13 +110,15 @@ sessions admin et couturier séparées, heures affichées en Europe/Paris, desig
 Avant mise en ligne : exécuter `supabase/beta.sql` puis `supabase/beta2.sql` (adresse, horaires), puis redéployer.
 Le couturier pro peut désormais modifier : prénom, nom, téléphone, ville, quartier, spécialités, vidéo, photos.
 
-## Système de design (charte bêta 2 : bleu marine, crème, corail)
+## Système de design (charte bêta 3 : fond marine, texte crème, corail en accent)
 
-- Palette : marine `--ink`/`--accent` #14213d, crème `--canvas` #f3ede0 (surfaces #fbf8f1), corail `--coral` #ff5a4e.
-  Le corail s'utilise **en aplat avec texte marine** (badges de recommandation, boutons du hero, repère actif, survol des boutons) ;
-  **jamais en texte sur crème** (2,6:1). Texte d'alerte : `--thread` #c23a30 (4,6:1). Contrastes mesurés : texte 13,7:1, gris 5,5:1, marine/corail 5,2:1.
+- Palette inversée sur tout le site : fond marine `--canvas` #14213d (surfaces/cartes #1b2b4d), texte crème `--ink` #f3ede0,
+  gris doux `--ink-soft` #b7bdcb, corail `--coral`/`--accent` #ff5a4e pour liens, repères actifs et aplats.
+  Un aplat corail (boutons, badges, bloc « Infos pratiques ») porte du **texte marine**, jamais du blanc. `--thread` #ff8c82 = texte d'alerte.
+  Contrastes mesurés : crème/marine 13,7:1, gris/marine 8,5:1, corail/marine 5,2:1, marine/corail 5,2:1, alerte/marine 7,1:1.
+- Carte Leaflet sombre (tuiles inversées en niveaux de gris), repères crème, repère actif corail.
 - Typo : Montserrat (variable) pour les titres et le texte, Barlow Condensed gras pour le logotype. Dépendances : `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`.
-- Boutons `.btn` / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`). Carte désaturée légèrement chaude, repères marine.
+- Boutons `.btn` (corail, texte marine ; survol crème) / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`).
 - Fiche couturier : carrousel de photos dans un cadre unique, boutons Contacter / Itinéraire, bloc « Infos pratiques »
   (statut ouvert/fermé à l'heure de Paris, adresse, horaires du jour repérés), vidéo, partage, témoignages, commentaires.
 - Composant signature : `.tag-card` (bordure pointillée + œillet).

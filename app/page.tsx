@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getRepo } from "@/lib/db";
 import CouturierCard from "@/components/CouturierCard";
+import StoreLocator from "@/components/StoreLocator";
 
 // Toujours à jour : les fiches changent via le back office.
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export default async function HomePage() {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink text-canvas">
+      <section className="relative overflow-hidden border-b border-line bg-canvas text-ink">
         <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-coral opacity-40 blur-3xl" />
         <svg
           aria-hidden
@@ -36,18 +37,18 @@ export default async function HomePage() {
           <rect width="200" height="200" fill="url(#motif)" />
         </svg>
         <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
-          <p className="wordmark text-2xl text-canvas/70">Lify&amp;Co</p>
+          <p className="wordmark text-2xl text-ink/70">Lify&amp;Co</p>
           <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl font-bold tracking-tight">
             Le guide des couturiers africains de confiance
           </h1>
-          <p className="mt-4 max-w-xl text-canvas/75">
+          <p className="mt-4 max-w-xl text-ink/75">
             Une sélection de couturiers vérifiés, pour confier vos tissus précieux
             sans mauvaise surprise.
           </p>
           {villes.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">
               {villes.map((v) => (
-                <Link key={v.id} href={`/${v.slug}`} className="btn !border-coral !bg-coral !text-ink hover:!border-canvas hover:!bg-canvas">
+                <Link key={v.id} href={`/${v.slug}`} className="btn">
                   Trouver à {v.nom}
                 </Link>
               ))}
@@ -55,6 +56,17 @@ export default async function HomePage() {
           )}
         </div>
       </section>
+
+      {/* Carte : recherche directe depuis l'accueil */}
+      {tous.length > 0 && (
+        <section className="mx-auto max-w-5xl px-6 pt-14" aria-labelledby="carte-accueil">
+          <h2 id="carte-accueil" className="eyebrow text-ink-soft">Trouver un couturier près de vous</h2>
+          <p className="mt-2 mb-5 text-sm text-ink-soft">
+            Touchez un repère sur la carte ou choisissez une ville pour découvrir les couturiers sélectionnés.
+          </p>
+          <StoreLocator couturiers={tous} villes={villes} />
+        </section>
+      )}
 
       {/* Villes disponibles */}
       <section className="mx-auto max-w-5xl px-6 py-14">

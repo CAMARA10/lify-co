@@ -57,7 +57,7 @@ export default async function FichePage({
           {personne && <p className="mt-1 text-ink">{personne}</p>}
           <p className="mt-1 text-ink-soft">{c.quartier?.includes(ville.nom) ? c.quartier : [c.quartier, ville.nom].filter(Boolean).join(" · ")}</p>
         </div>
-        <span className="rounded-sm bg-coral px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-ink">
+        <span className="rounded-sm bg-coral px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-canvas">
           {c.niveau_recommandation}
         </span>
       </div>
@@ -87,22 +87,22 @@ export default async function FichePage({
       {(horaires || c.adresse) && (
         <section className="mt-8" aria-label="Infos pratiques">
           <h2 className="eyebrow">Infos pratiques</h2>
-          <div className="mt-3 grid gap-0 overflow-hidden rounded-sm border border-ink bg-surface sm:grid-cols-2">
-            <div className="flex flex-col justify-between gap-4 bg-ink p-5 text-white">
+          <div className="mt-3 grid gap-0 overflow-hidden rounded-sm border border-coral bg-surface sm:grid-cols-2">
+            <div className="flex flex-col justify-between gap-4 bg-coral p-5 text-canvas">
               <div>
                 {ouverture && (
                   <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest">
-                    <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${ouverture.ouvert ? "bg-white" : "border border-white"}`} />
+                    <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${ouverture.ouvert ? "bg-canvas" : "border border-canvas"}`} />
                     {ouverture.texte}
                   </p>
                 )}
                 {c.adresse && (
                   <p className="mt-4 text-lg font-semibold leading-snug">{c.adresse}</p>
                 )}
-                {c.quartier && <p className="mt-1 text-sm text-white/70">{c.quartier}</p>}
+                {c.quartier && <p className="mt-1 text-sm text-canvas">{c.quartier}</p>}
               </div>
               {itineraire && (
-                <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn !border-coral !bg-coral !text-ink hover:!border-white hover:!bg-white">
+                <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn !border-canvas !bg-canvas !text-ink hover:!border-ink hover:!bg-ink hover:!text-canvas">
                   Itinéraire ↗
                 </a>
               )}
@@ -115,7 +115,7 @@ export default async function FichePage({
                     const e = horaires[j.cle];
                     const auj = i === aujourdhui;
                     return (
-                      <tr key={j.cle} className={`border-b border-line last:border-0 ${auj ? "bg-canvas font-semibold" : ""}`}>
+                      <tr key={j.cle} className={`border-b border-line last:border-0 ${auj ? "bg-accent-soft font-semibold" : ""}`}>
                         <th scope="row" className="px-5 py-2.5 text-left font-[inherit]">{j.nom}{auj && <span className="ml-2 text-[10px] uppercase tracking-widest text-ink-soft">aujourd’hui</span>}</th>
                         <td className="px-5 py-2.5 text-right tabular-nums">{e ? `${formaterHeure(e.o)} – ${formaterHeure(e.f)}` : <span className="text-ink-soft">Fermé</span>}</td>
                       </tr>
@@ -131,7 +131,7 @@ export default async function FichePage({
       {video && (
         <section className="mt-8" aria-label="Vidéo de présentation">
           <h2 className="eyebrow">Présentation en vidéo</h2>
-          <div className="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-ink">
+          <div className="mt-3 aspect-video overflow-hidden rounded-sm border border-line bg-black">
             <iframe
               src={video.embed}
               title={`Présentation de ${c.nom}`}
