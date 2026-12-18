@@ -63,20 +63,20 @@ export default async function ProPage() {
           </Etiquette>
 
           <fieldset>
-            <legend className="mb-2 text-sm text-ink-soft">Photos ({c.photos.length}/6)</legend>
+            <legend className="mb-2 text-sm text-ink-soft">Photos ({c.photos.length}/6){c.photos.length > 2 ? " — faites défiler →" : ""}</legend>
             {c.photos.length > 0 && (
-              <div className="grid grid-cols-3 gap-2">
+              <div className="carrousel-piste -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2">
                 {c.photos.map((p) => (
-                  <label key={p} className="block text-xs">
+                  <label key={p} className="block w-[46%] min-w-0 shrink-0 snap-start text-xs sm:w-[30%]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p} alt="" className="h-24 w-full rounded-sm object-cover" />
+                    <img src={p} alt="" className="aspect-[4/5] w-full rounded-sm border border-line object-cover" />
                     <span className="mt-1 flex items-center gap-1"><input type="checkbox" name="retirer" value={p} /> Retirer</span>
                   </label>
                 ))}
               </div>
             )}
             {repo.mode === "supabase" ? (
-              <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className="mt-3 text-sm" />
+              <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className="mt-3 block w-full max-w-full text-sm" />
             ) : (
               <p className="mt-2 text-xs text-ink-soft">Le téléversement de photos est actif une fois Supabase connecté.</p>
             )}

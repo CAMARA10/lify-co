@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getRepo } from "@/lib/db";
 import { lireVisiteurId } from "@/lib/visiteur";
-import Motif from "@/components/Motif";
+import Carrousel from "@/components/Carrousel";
 import LikeButton from "@/components/LikeButton";
 import ShareButtons from "@/components/ShareButtons";
 import CommentForm from "@/components/CommentForm";
@@ -42,17 +42,8 @@ export default async function FichePage({
         </p>
       )}
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        {(c.photos.length > 0 ? c.photos : [null, null, null]).slice(0, 6).map((p, i) => (
-          <div key={p ?? i} className={`h-40 overflow-hidden rounded-sm ${i === 0 && c.photos.length > 0 ? "sm:col-span-2 sm:row-span-1" : ""}`}>
-            {p ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p} alt={`${c.nom} — photo ${i + 1}`} className="h-full w-full object-cover" />
-            ) : (
-              <Motif seed={`${c.id}-${i}`} className="h-full w-full" />
-            )}
-          </div>
-        ))}
+      <div className="mt-4">
+        <Carrousel photos={c.photos} nom={c.nom} seed={c.id} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-start justify-between gap-3">

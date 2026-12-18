@@ -155,3 +155,17 @@ h3 {
 .leaflet-tile-pane {
   filter: grayscale(1) contrast(1.05);
 }
+
+/* Carrousel de photos (fiche couturier) */
+.carrousel-piste { scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.carrousel-piste::-webkit-scrollbar { display: none; }
+.carrousel-piste:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.carrousel-fleche {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  background: rgba(255,255,255,.92); color: var(--ink); border: 1px solid var(--ink);
+  font-size: 1rem; cursor: pointer; transition: background .15s, opacity .15s;
+}
+.carrousel-fleche:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.carrousel-fleche:disabled { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .carrousel-piste { scroll-behavior: auto; } }
