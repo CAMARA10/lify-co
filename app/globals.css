@@ -1,0 +1,157 @@
+@import "tailwindcss";
+/* Polices auto-hébergées (aucun appel à Google Fonts : plus rapide, conforme RGPD) */
+@import "@fontsource-variable/montserrat";
+@import "@fontsource/barlow-condensed/700.css";
+
+:root {
+  /* Direction artistique du dossier Lify&Co : noir et blanc éditorial, façon store locator de maison de luxe. */
+  --canvas: #f6f6f4;
+  --surface: #ffffff;
+
+  --ink: #111111;
+  --ink-soft: #5b5b58;
+  --line: #e3e3df;
+  --line-strong: #b9b9b3;
+
+  /* L'accent est le noir de la charte ; le doré n'est réservé qu'aux marqueurs de recommandation. */
+  --accent: #111111;
+  --accent-soft: #ececea;
+  --thread: #9c7a35;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-thread: var(--thread);
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Logo : mot-symbole condensé en gras, comme sur le dossier de présentation */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+/* Accessibilité : focus clavier visible partout */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Carte "étiquette de couturier" — le fil conducteur visuel du site.
+   Bordure en pointillés façon point de couture + oeillet en haut à gauche,
+   comme une étiquette de vêtement. */
+.tag-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 2px;
+  padding: 1.5rem 1.5rem 1.5rem 2.25rem;
+}
+
+.tag-card::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 1.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--canvas);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Boutons : rectangulaires, majuscules espacées, sobres */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Repères numérotés de la carte (Leaflet) */
+.lify-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lify-pin--actif {
+  background: var(--thread);
+  transform: scale(1.2);
+}
+
+/* Carte en noir et blanc, cohérente avec la charte (les repères restent lisibles) */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.05);
+}

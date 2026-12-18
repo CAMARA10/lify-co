@@ -1,0 +1,94 @@
+import Link from "next/link";
+import { getRepo } from "@/lib/db";
+import CouturierCard from "@/components/CouturierCard";
+
+// Toujours à jour : les fiches changent via le back office.
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const repo = getRepo();
+  const [villes, tous] = await Promise.all([
+    repo.getVilles(),
+    repo.listCouturiers({ publishedOnly: true }),
+  ]);
+  const couturiers = tous
+    .filter((c) => c.niveau_recommandation === "coup de cœur")
+    .concat(tous.filter((c) => c.niveau_recommandation !== "coup de cœur"))
+    .slice(0, 3);
+  const nombreParVille = (id: string) => tous.filter((c) => c.ville_id === id).length;
+
+  return (
+    <main className="flex-1">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ink text-canvas">
+        <svg
+          aria-hidden
+          className="absolute inset-0 h-full w-full text-white opacity-[0.07]"
+          viewBox="0 0 200 200"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <pattern id="motif" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M10 0 L20 10 L10 20 L0 10 Z" fill="currentColor" />
+            </pattern>
+          </defs>
+          <rect width="200" height="200" fill="url(#motif)" />
+        </svg>
+        <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
+          <p className="wordmark text-2xl text-canvas/70">Lify&amp;Co</p>
+          <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl font-bold tracking-tight">
+            Le guide des couturiers africains de confiance
+          </h1>
+          <p className="mt-4 max-w-xl text-canvas/75">
+            Une sélection de couturiers vérifiés, pour confier vos tissus précieux
+            sans mauvaise surprise.
+          </p>
+          {villes.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {villes.map((v) => (
+                <Link key={v.id} href={`/${v.slug}`} className="btn !border-canvas !bg-canvas !text-ink hover:!bg-transparent hover:!text-canvas">
+                  Trouver à {v.nom}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Villes disponibles */}
+      <section className="mx-auto max-w-5xl px-6 py-14">
+        <h2 className="eyebrow text-ink-soft">Villes disponibles</h2>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {villes.length === 0 && (
+            <p className="text-sm text-ink-soft">
+              Aucune ville disponible pour le moment.
+            </p>
+          )}
+          {villes.map((ville) => (
+            <Link key={ville.id} href={`/${ville.slug}`} className="tag-card block hover:border-accent transition-colors">
+              <span className="text-lg font-semibold">{ville.nom}</span>
+              <span className="block mt-1 text-sm text-ink-soft">
+                {nombreParVille(ville.id)} couturier{nombreParVille(ville.id) > 1 ? "s" : ""} · Voir la carte →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Couturiers mis en avant */}
+      {couturiers.length > 0 && (
+        <section className="mx-auto max-w-5xl px-6 pb-20">
+          <h2 className="eyebrow text-ink-soft">Sélection Lify&amp;Co</h2>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {couturiers.map((c) => {
+              const ville = villes.find((v) => v.id === c.ville_id);
+              return (
+                <CouturierCard key={c.id} couturier={c} villeSlug={ville?.slug ?? ""} />
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
