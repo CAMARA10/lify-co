@@ -1,3 +1,5 @@
+import ChampsHoraires from "@/components/ChampsHoraires";
+import { normaliserHoraires } from "@/lib/horaires";
 import Link from "next/link";
 import { deconnexionPro, enregistrerFichePro } from "@/app/actions/pro";
 import FormulaireAction from "@/components/FormulaireAction";
@@ -54,6 +56,10 @@ export default async function ProPage() {
               <input name="quartier" defaultValue={c.quartier ?? ""} maxLength={80} className={champ} />
             </Etiquette>
           </div>
+          <Etiquette label="Adresse affichée sur votre fiche (facultatif — active le bouton Itinéraire)">
+            <input name="adresse" defaultValue={c.adresse ?? ""} maxLength={160} autoComplete="street-address" placeholder="12 rue Exemple, 75018 Paris" className={champ} />
+          </Etiquette>
+          <ChampsHoraires valeur={normaliserHoraires(c.horaires)} />
           <Etiquette label="Spécialités (séparées par des virgules)">
             <input name="tags" defaultValue={c.tags.join(", ")} required className={champ} />
           </Etiquette>

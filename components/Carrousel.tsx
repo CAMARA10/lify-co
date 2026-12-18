@@ -36,7 +36,7 @@ export default function Carrousel({ photos, nom, seed }: { photos: string[]; nom
     <section
       aria-roledescription="carrousel"
       aria-label={`Photos de ${nom}`}
-      className="relative overflow-hidden rounded-sm border border-line bg-white"
+      className="relative overflow-hidden rounded-sm border border-line bg-surface"
     >
       <ul
         ref={piste}

@@ -1,3 +1,5 @@
+import ChampsHoraires from "@/components/ChampsHoraires";
+import { normaliserHoraires } from "@/lib/horaires";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { enregistrerCouturier } from "@/app/actions/admin";
@@ -38,6 +40,8 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
             </select>
           </Etiquette>
           <Etiquette label="Quartier"><input name="quartier" defaultValue={c?.quartier ?? ""} className={champ} /></Etiquette>
+          <Etiquette label="Adresse (affichée publiquement, facultative : active le bouton Itinéraire)"><input name="adresse" maxLength={160} defaultValue={c?.adresse ?? ""} placeholder="12 rue Exemple, 75018 Paris" className={champ} /></Etiquette>
+          <ChampsHoraires valeur={normaliserHoraires(c?.horaires)} />
           <div className="grid grid-cols-2 gap-3">
             <Etiquette label="Latitude"><input name="lat" required inputMode="decimal" defaultValue={c?.lat} placeholder="48.8566" className={champ} /></Etiquette>
             <Etiquette label="Longitude"><input name="lng" required inputMode="decimal" defaultValue={c?.lng} placeholder="2.3522" className={champ} /></Etiquette>

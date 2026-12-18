@@ -1,3 +1,5 @@
+import type { Horaires } from "./horaires";
+
 export type Statut = "brouillon" | "publié";
 export type StatutCommentaire = "en_attente" | "publié" | "refusé";
 
@@ -22,6 +24,10 @@ export type Couturier = {
   nom_famille: string | null;
   ville_id: string;
   quartier: string | null;
+  /** Adresse précise affichée publiquement (facultative) : active le bouton « Itinéraire » */
+  adresse: string | null;
+  /** Horaires d'ouverture par jour ; null = non renseignés */
+  horaires: Horaires | null;
   lat: number;
   lng: number;
   tags: string[];
@@ -44,6 +50,8 @@ export type CouturierInput = {
   video_url: string | null;
   ville_id: string;
   quartier: string | null;
+  adresse: string | null;
+  horaires: Horaires | null;
   lat: number;
   lng: number;
   tags: string[];

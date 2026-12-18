@@ -36,6 +36,8 @@ function creerStore(): Store {
       prenom: null,
       nom_famille: null,
       video_url: null,
+      adresse: null,
+      horaires: { lun: { o: "10:00", f: "18:00" }, mar: { o: "10:00", f: "18:00" }, mer: { o: "10:00", f: "18:00" }, jeu: { o: "10:00", f: "18:00" }, ven: { o: "10:00", f: "18:00" }, sam: { o: "10:00", f: "16:00" } },
       ville_id: ville.id,
       quartier: s.quartier,
       lat: s.lat,

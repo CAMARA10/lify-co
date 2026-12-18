@@ -21,7 +21,7 @@ export default function CouturierCard({
       </div>
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-semibold text-ink">{couturier.nom}</h3>
-        <span className="shrink-0 text-[11px] uppercase tracking-wide text-thread border border-thread/40 rounded-sm px-1.5 py-0.5">
+        <span className="shrink-0 rounded-sm bg-coral px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink">
           {couturier.niveau_recommandation}
         </span>
       </div>

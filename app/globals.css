@@ -4,19 +4,20 @@
 @import "@fontsource/barlow-condensed/700.css";
 
 :root {
-  /* Direction artistique du dossier Lify&Co : noir et blanc éditorial, façon store locator de maison de luxe. */
-  --canvas: #f6f6f4;
-  --surface: #ffffff;
+  /* Palette Lify&Co (bêta 2) : bleu marine, crème, corail. Le corail se pose en aplat (fond) avec texte marine :
+     jamais en texte sur crème (contraste insuffisant). --thread = corail foncé, réservé au texte d'alerte. */
+  --canvas: #f3ede0;
+  --surface: #fbf8f1;
 
-  --ink: #111111;
-  --ink-soft: #5b5b58;
-  --line: #e3e3df;
-  --line-strong: #b9b9b3;
+  --ink: #14213d;
+  --ink-soft: #565f73;
+  --line: #ddd5c3;
+  --line-strong: #b8ae98;
 
-  /* L'accent est le noir de la charte ; le doré n'est réservé qu'aux marqueurs de recommandation. */
-  --accent: #111111;
-  --accent-soft: #ececea;
-  --thread: #9c7a35;
+  --accent: #14213d;
+  --accent-soft: #e8e0ce;
+  --coral: #ff5a4e;
+  --thread: #c23a30;
 }
 
 @theme inline {
@@ -29,6 +30,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-thread: var(--thread);
+  --color-coral: var(--coral);
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
@@ -104,7 +106,7 @@ h3 {
   gap: 0.5rem;
   border: 1.5px solid var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--canvas);
   padding: 0.65rem 1.25rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -115,7 +117,8 @@ h3 {
   cursor: pointer;
 }
 .btn:hover {
-  background: #fff;
+  background: var(--coral);
+  border-color: var(--coral);
   color: var(--ink);
 }
 .btn:disabled {
@@ -128,7 +131,8 @@ h3 {
 }
 .btn--ghost:hover {
   background: var(--ink);
-  color: #fff;
+  border-color: var(--ink);
+  color: var(--canvas);
 }
 
 /* Repères numérotés de la carte (Leaflet) */
@@ -137,8 +141,8 @@ h3 {
   height: 30px;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
-  border: 2px solid #fff;
+  color: var(--canvas);
+  border: 2px solid var(--canvas);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
   display: flex;
   align-items: center;
@@ -147,13 +151,14 @@ h3 {
   font-weight: 600;
 }
 .lify-pin--actif {
-  background: var(--thread);
+  background: var(--coral);
+  color: var(--ink);
   transform: scale(1.2);
 }
 
-/* Carte en noir et blanc, cohérente avec la charte (les repères restent lisibles) */
+/* Fond de carte désaturé et légèrement chaud : laisse ressortir les repères marine et corail */
 .leaflet-tile-pane {
-  filter: grayscale(1) contrast(1.05);
+  filter: grayscale(1) sepia(0.18) contrast(1.05);
 }
 
 /* Carrousel de photos (fiche couturier) */
@@ -163,9 +168,9 @@ h3 {
 .carrousel-fleche {
   position: absolute; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  background: rgba(255,255,255,.92); color: var(--ink); border: 1px solid var(--ink);
+  background: rgba(251,248,241,.94); color: var(--ink); border: 1px solid var(--ink);
   font-size: 1rem; cursor: pointer; transition: background .15s, opacity .15s;
 }
-.carrousel-fleche:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.carrousel-fleche:hover:not(:disabled) { background: var(--coral); color: var(--ink); }
 .carrousel-fleche:disabled { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .carrousel-piste { scroll-behavior: auto; } }

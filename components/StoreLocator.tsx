@@ -46,7 +46,7 @@ export default function StoreLocator({
                     <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] text-white">{i + 1}</span>
                     {c.nom}
                   </h3>
-                  <span className="shrink-0 rounded-sm border border-thread/40 px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-thread">
+                  <span className="shrink-0 rounded-sm bg-coral px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink">
                     {c.niveau_recommandation}
                   </span>
                 </div>

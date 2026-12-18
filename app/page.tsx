@@ -21,6 +21,7 @@ export default async function HomePage() {
     <main className="flex-1">
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink text-canvas">
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-coral opacity-40 blur-3xl" />
         <svg
           aria-hidden
           className="absolute inset-0 h-full w-full text-white opacity-[0.07]"
@@ -46,7 +47,7 @@ export default async function HomePage() {
           {villes.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">
               {villes.map((v) => (
-                <Link key={v.id} href={`/${v.slug}`} className="btn !border-canvas !bg-canvas !text-ink hover:!bg-transparent hover:!text-canvas">
+                <Link key={v.id} href={`/${v.slug}`} className="btn !border-coral !bg-coral !text-ink hover:!border-canvas hover:!bg-canvas">
                   Trouver à {v.nom}
                 </Link>
               ))}

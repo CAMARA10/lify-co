@@ -107,17 +107,26 @@ Version bêta (retour test du 28/11/2026) : codée et testée en local (build, l
 Ajouts : prénom + nom du couturier (pas de raison sociale), ville modifiable par le couturier (slug et position
 recalculés), vidéo de présentation par lien YouTube/Vimeo (intégration nocookie ; téléversement de fichier vidéo = V2),
 sessions admin et couturier séparées, heures affichées en Europe/Paris, design noir et blanc éditorial aligné sur le deck Canva.
-Avant mise en ligne : exécuter `supabase/beta.sql` (colonnes prenom, nom_famille, video_url ; lat/lng des villes), puis redéployer.
+Avant mise en ligne : exécuter `supabase/beta.sql` puis `supabase/beta2.sql` (adresse, horaires), puis redéployer.
 Le couturier pro peut désormais modifier : prénom, nom, téléphone, ville, quartier, spécialités, vidéo, photos.
 
-## Système de design (charte bêta)
+## Système de design (charte bêta 2 : bleu marine, crème, corail)
 
-- Noir et blanc éditorial : fond `--canvas` (#f6f6f4), encre `--ink` (#111), doré `--thread` (#9c7a35) réservé
-  aux repères/badges de recommandation. Titres Montserrat (variable), logotype Barlow Condensed gras.
-- Dépendances polices : `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`.
-- Boutons `.btn` / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`). Carte en niveaux de gris, repères noirs.
+- Palette : marine `--ink`/`--accent` #14213d, crème `--canvas` #f3ede0 (surfaces #fbf8f1), corail `--coral` #ff5a4e.
+  Le corail s'utilise **en aplat avec texte marine** (badges de recommandation, boutons du hero, repère actif, survol des boutons) ;
+  **jamais en texte sur crème** (2,6:1). Texte d'alerte : `--thread` #c23a30 (4,6:1). Contrastes mesurés : texte 13,7:1, gris 5,5:1, marine/corail 5,2:1.
+- Typo : Montserrat (variable) pour les titres et le texte, Barlow Condensed gras pour le logotype. Dépendances : `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`.
+- Boutons `.btn` / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`). Carte désaturée légèrement chaude, repères marine.
+- Fiche couturier : carrousel de photos dans un cadre unique, boutons Contacter / Itinéraire, bloc « Infos pratiques »
+  (statut ouvert/fermé à l'heure de Paris, adresse, horaires du jour repérés), vidéo, partage, témoignages, commentaires.
 - Composant signature : `.tag-card` (bordure pointillée + œillet).
 - Pas de photos tierces : motifs géométriques en SVG tant qu'un couturier n'a pas téléversé les siennes.
+
+## Adresse, horaires, itinéraire (retour du 18/12/2026, vidéos LocalRanker)
+
+- Colonnes `couturiers.adresse` (texte) et `couturiers.horaires` (jsonb `{lun:{o:"09:00",f:"18:00"},…}`, jour absent = fermé) : migration `supabase/beta2.sql`.
+- Le bouton « Itinéraire » (lien Google Maps, sans clé) n'apparaît que si une adresse est renseignée. L'adresse est publique : le couturier choisit de la renseigner ou non.
+- Hors périmètre (V2 / lot SEO, à chiffrer à part) : actualités du couturier, réponses aux avis, synchronisation Google Business Profile, données structurées schema.org.
 
 <!-- Le bloc ci-dessous est auto-généré par Next.js, ne pas supprimer -->
 @AGENTS.md

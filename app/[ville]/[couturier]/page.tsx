@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getRepo } from "@/lib/db";
 import { lireVisiteurId } from "@/lib/visiteur";
+import { JOURS, formaterHeure, lienItineraire, maintenantParis, normaliserHoraires, statutOuverture } from "@/lib/horaires";
 import Carrousel from "@/components/Carrousel";
 import LikeButton from "@/components/LikeButton";
 import ShareButtons from "@/components/ShareButtons";
@@ -30,6 +31,10 @@ export default async function FichePage({
   ]);
   const video = analyserVideo(c.video_url);
   const personne = [c.prenom, c.nom_famille].filter(Boolean).join(" ");
+  const horaires = normaliserHoraires(c.horaires);
+  const ouverture = horaires ? statutOuverture(horaires) : null;
+  const aujourdhui = maintenantParis().jour;
+  const itineraire = lienItineraire(c.adresse ?? null, ville.nom);
   const wa = c.contact ? c.contact.replace(/[^\d]/g, "") : "";
 
   return (
@@ -52,7 +57,7 @@ export default async function FichePage({
           {personne && <p className="mt-1 text-ink">{personne}</p>}
           <p className="mt-1 text-ink-soft">{c.quartier?.includes(ville.nom) ? c.quartier : [c.quartier, ville.nom].filter(Boolean).join(" · ")}</p>
         </div>
-        <span className="rounded-sm border border-thread/40 px-2 py-1 text-xs uppercase tracking-wide text-thread">
+        <span className="rounded-sm bg-coral px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-ink">
           {c.niveau_recommandation}
         </span>
       </div>
@@ -64,6 +69,64 @@ export default async function FichePage({
       </div>
 
       {c.description && <p className="mt-6 leading-relaxed">{c.description}</p>}
+
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <LikeButton couturierId={c.id} initial={like} />
+        {c.contact && (
+          <a href={wa ? `https://wa.me/${wa}` : `tel:${c.contact}`} className="btn">
+            Contacter · {c.contact}
+          </a>
+        )}
+        {itineraire && (
+          <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+            Itinéraire ↗
+          </a>
+        )}
+      </div>
+
+      {(horaires || c.adresse) && (
+        <section className="mt-8" aria-label="Infos pratiques">
+          <h2 className="eyebrow">Infos pratiques</h2>
+          <div className="mt-3 grid gap-0 overflow-hidden rounded-sm border border-ink bg-surface sm:grid-cols-2">
+            <div className="flex flex-col justify-between gap-4 bg-ink p-5 text-white">
+              <div>
+                {ouverture && (
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest">
+                    <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${ouverture.ouvert ? "bg-white" : "border border-white"}`} />
+                    {ouverture.texte}
+                  </p>
+                )}
+                {c.adresse && (
+                  <p className="mt-4 text-lg font-semibold leading-snug">{c.adresse}</p>
+                )}
+                {c.quartier && <p className="mt-1 text-sm text-white/70">{c.quartier}</p>}
+              </div>
+              {itineraire && (
+                <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn !border-coral !bg-coral !text-ink hover:!border-white hover:!bg-white">
+                  Itinéraire ↗
+                </a>
+              )}
+            </div>
+            {horaires && (
+              <table className="w-full text-sm">
+                <caption className="sr-only">Horaires d’ouverture</caption>
+                <tbody>
+                  {JOURS.map((j, i) => {
+                    const e = horaires[j.cle];
+                    const auj = i === aujourdhui;
+                    return (
+                      <tr key={j.cle} className={`border-b border-line last:border-0 ${auj ? "bg-canvas font-semibold" : ""}`}>
+                        <th scope="row" className="px-5 py-2.5 text-left font-[inherit]">{j.nom}{auj && <span className="ml-2 text-[10px] uppercase tracking-widest text-ink-soft">aujourd’hui</span>}</th>
+                        <td className="px-5 py-2.5 text-right tabular-nums">{e ? `${formaterHeure(e.o)} – ${formaterHeure(e.f)}` : <span className="text-ink-soft">Fermé</span>}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </section>
+      )}
 
       {video && (
         <section className="mt-8" aria-label="Vidéo de présentation">
@@ -81,18 +144,6 @@ export default async function FichePage({
           </div>
         </section>
       )}
-
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <LikeButton couturierId={c.id} initial={like} />
-        {c.contact && (
-          <a
-            href={wa ? `https://wa.me/${wa}` : `tel:${c.contact}`}
-            className="btn"
-          >
-            Contacter · {c.contact}
-          </a>
-        )}
-      </div>
 
       <section className="mt-8">
         <h2 className="eyebrow">Partager</h2>

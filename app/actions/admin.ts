@@ -1,5 +1,6 @@
 "use server";
 
+import { lireHoraires } from "@/lib/horaires";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -49,6 +50,8 @@ function lireCouturier(fd: FormData): { input?: CouturierInput; erreur?: string 
   if (!(NIVEAUX as readonly string[]).includes(niveau)) return { erreur: "Niveau de recommandation invalide." };
   const video = String(fd.get("video_url") ?? "").trim();
   if (video && !analyserVideo(video)) return { erreur: "Lien vidéo non reconnu : collez un lien YouTube ou Vimeo." };
+  const h = lireHoraires(fd);
+  if ("erreur" in h) return { erreur: h.erreur };
   const tags = [
     ...new Set(
       String(fd.get("tags") ?? "")
@@ -65,6 +68,8 @@ function lireCouturier(fd: FormData): { input?: CouturierInput; erreur?: string 
       video_url: video || null,
       ville_id,
       quartier: String(fd.get("quartier") ?? "").trim().slice(0, 80) || null,
+      adresse: String(fd.get("adresse") ?? "").trim().slice(0, 160) || null,
+      horaires: h.horaires,
       lat,
       lng,
       tags,

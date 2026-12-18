@@ -1,5 +1,6 @@
 "use server";
 
+import { lireHoraires } from "@/lib/horaires";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -72,6 +73,10 @@ export async function enregistrerFichePro(_prev: EtatForm, fd: FormData): Promis
     return { ok: false, message: "Lien vidéo non reconnu : collez un lien YouTube ou Vimeo." };
   }
 
+  const h = lireHoraires(fd);
+  if ("erreur" in h) return { ok: false, message: h.erreur };
+  const adresse = String(fd.get("adresse") ?? "").trim().slice(0, 160);
+
   const villes = await repo.getVilles();
   const cible = villes.find((v) => v.id === String(fd.get("ville_id") ?? ""));
   if (!cible) return { ok: false, message: "Choisissez votre ville." };
@@ -103,6 +108,8 @@ export async function enregistrerFichePro(_prev: EtatForm, fd: FormData): Promis
     nom_famille: nomFamille,
     contact: contact || null,
     quartier: quartier || null,
+    adresse: adresse || null,
+    horaires: h.horaires,
     tags,
     photos: gardees,
     video_url: video || null,

@@ -94,6 +94,33 @@ with sync_playwright() as p:
     pc.goto(B+"/paris/maison-exemple-bazin-20"); ok("modif visible en public", "nouveau" in pc.inner_text("body") and "+33 6 11 22 33 44" in pc.inner_text("body"))
     ok("fiche : prénom et nom affichés", "Fatou Diallo" in pc.inner_text("body"))
     ok("fiche : vidéo intégrée (youtube-nocookie)", "youtube-nocookie.com/embed/dQw4w9WgXcQ" in (pc.locator("iframe").get_attribute("src") or ""))
+    # adresse, horaires, itinéraire
+    def base():
+        pc.fill("input[name=prenom]","Fatou"); pc.fill("input[name=nom_famille]","Diallo")
+        pc.fill("input[name=tags]","bazin, broderie"); pc.fill("input[name=contact]","+33 6 11 22 33 44")
+    pc.goto(B+"/pro"); base()
+    pc.fill("input[name=h_lun_o]","09:00"); pc.fill("input[name=h_lun_f]","")  # fermeture manquante → refus
+    pc.get_by_role("button",name="Enregistrer").click(); pc.wait_for_selector("text=renseignez l'heure", timeout=8000)
+    ok("horaire incomplet refusé", True)
+    base(); pc.fill("input[name=h_lun_o]","18:00"); pc.fill("input[name=h_lun_f]","09:00")
+    pc.get_by_role("button",name="Enregistrer").click(); pc.wait_for_selector("text=après l'ouverture", timeout=8000)
+    ok("fermeture avant ouverture refusée", True)
+    base(); pc.fill("input[name=adresse]","12 rue Exemple, 75018 Paris")
+    for j in ["lun","mar","mer","jeu","ven","sam","dim"]:
+        pc.fill(f"input[name=h_{j}_o]","00:00"); pc.fill(f"input[name=h_{j}_f]","23:59")
+    pc.get_by_role("button",name="Enregistrer").click(); pc.wait_for_selector("text=Fiche mise à jour", timeout=8000)
+    pc.goto(B+"/paris/maison-exemple-bazin-20"); corps=pc.inner_text("body")
+    ok("fiche : adresse affichée", "12 rue Exemple, 75018 Paris" in corps)
+    ok("fiche : statut ouvert (7j/7 0h–23h59)", "OUVERT" in corps.upper() and "JUSQU'À" in corps.upper().replace("’","'"))
+    ok("fiche : 7 lignes d'horaires, aujourd'hui repéré", pc.locator("table tbody tr").count()==7 and "AUJOURD" in corps.upper())
+    href=pc.get_by_role("link",name="Itinéraire").first.get_attribute("href") or ""
+    ok("fiche : lien itinéraire Google Maps avec l'adresse", href.startswith("https://www.google.com/maps/dir/?api=1&destination=") and "12%20rue%20Exemple" in href, href)
+    pg_h=br.new_context().new_page(); pg_h.goto(B+"/paris/atelier-exemple-wax-18")
+    ok("démo sans adresse : pas de bouton Itinéraire, horaires présents", pg_h.get_by_role("link",name="Itinéraire").count()==0 and pg_h.locator("table tbody tr").count()==7)
+    pg_h.set_viewport_size({"width":390,"height":844}); pg_h.screenshot(path=f"{OUT}/infos_mobile.png", full_page=True)
+    pc.set_viewport_size({"width":1280,"height":900}); pc.screenshot(path=f"{OUT}/infos_desktop.png", full_page=True)
+    pc.goto(B+"/pro"); base()  # ré-enregistre (champs conservés)
+    pc.get_by_role("button",name="Enregistrer").click(); pc.wait_for_selector("text=Fiche mise à jour", timeout=8000)
     # changement de ville : la fiche passe à Aubervilliers, quitte Paris, reste sur la carte
     pc.goto(B+"/pro"); pc.select_option("select[name=ville_id]",label="Aubervilliers"); pc.get_by_role("button",name="Enregistrer").click(); pc.wait_for_selector("text=Votre ville a changé", timeout=8000)
     ok("pro change de ville", "Votre ville a changé" in pc.inner_text("body"))
