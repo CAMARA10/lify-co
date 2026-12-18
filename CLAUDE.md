@@ -14,8 +14,8 @@ Valeur de ce lot V1 : **3 500 € HT** (valeur livrée, pas un calcul en jours/h
 qui reste une donnée interne non communiquée).
 
 **Inclus (livré dans le prototype) :**
-- Home (villes disponibles, sélection Lify&Co)
-- Pages villes : store locator carte Leaflet + liste synchronisées
+- Home (carte de recherche, villes disponibles, sélection Lify&Co)
+- Pages villes : store locator carte Leaflet + liste synchronisées, **barre de recherche par mot-clé** (nom, quartier, adresse, spécialités, description ; sans accents ni casse) et filtre par ville sur l'accueil
 - Fiche couturier : visuels, tags, description éditoriale, contact, témoignages
 - **Likes** et **partage externe** (WhatsApp, Facebook, copier le lien)
 - **Commentaires visiteurs**, anonymes (prénom), **modérés avant publication**
@@ -30,7 +30,7 @@ qui reste une donnée interne non communiquée).
 
 **Explicitement HORS scope V1 :**
 - SEO (guides, meta tags, sitemap, données structurées) — lot séparé
-- Barre de recherche par mot-clé, filtres avancés
+- Filtres avancés (prix, disponibilité…) ; la recherche par mot-clé simple est livrée (demande du 18/12/2026)
 - Connexion Google/Meta pour les visiteurs, messagerie, comptes particuliers (vision V2 du catalogue de services)
 - Paiement en ligne de l'abonnement (la clé est remise manuellement)
 - Statistiques couturiers

@@ -19,13 +19,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </p>
         )}
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-            <Link href="/" className="wordmark text-3xl" aria-label="Lify&Co, accueil">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+            <Link href="/" className="wordmark shrink-0 text-[1.65rem] sm:text-3xl" aria-label="Lify&Co, accueil">
               Lify&amp;Co
             </Link>
-            <nav className="flex items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-              <Link href="/" className="hover:text-ink">Villes</Link>
-              <Link href="/pro" className="border border-ink px-3 py-2 text-ink transition-colors hover:bg-ink hover:text-canvas">
+            <nav className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-soft sm:gap-5 sm:text-[11px] sm:tracking-[0.14em]">
+              <Link href="/" className="hover:text-ink max-[359px]:hidden">Villes</Link>
+              <Link href="/pro" className="whitespace-nowrap border border-ink px-2.5 py-2 text-ink sm:px-3 transition-colors hover:bg-ink hover:text-canvas">
                 Espace couturier
               </Link>
             </nav>
