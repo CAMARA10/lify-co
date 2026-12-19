@@ -116,7 +116,7 @@ Le couturier pro peut désormais modifier : prénom, nom, téléphone, ville, qu
   gris doux `--ink-soft` #b7bdcb, corail `--coral`/`--accent` #ff5a4e pour liens, repères actifs et aplats.
   Un aplat corail (boutons, badges, bloc « Infos pratiques ») porte du **texte marine**, jamais du blanc. `--thread` #ff8c82 = texte d'alerte.
   Contrastes mesurés : crème/marine 13,7:1, gris/marine 8,5:1, corail/marine 5,2:1, marine/corail 5,2:1, alerte/marine 7,1:1.
-- Carte Leaflet sombre (tuiles inversées en niveaux de gris), repères crème, repère actif corail.
+- Carte Leaflet seule en clair, style proche de Google Maps (fond #f1efec, tuiles OSM adoucies : saturation 0,55) ; repères marine, repère actif corail, barre de recherche et zoom marine. Les tuiles CARTO publiques exigent désormais une clé API (testé le 19/12/2026) : un fond plus fidèle passerait par Mapbox/MapTiler (service à valider).
 - Typo : Montserrat (variable) pour les titres et le texte, Barlow Condensed gras pour le logotype. Dépendances : `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`.
 - Boutons `.btn` (corail, texte marine ; survol crème) / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`).
 - Fiche couturier : carrousel de photos dans un cadre unique, boutons Contacter / Itinéraire, bloc « Infos pratiques »

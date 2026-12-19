@@ -163,12 +163,13 @@ h3 {
   transform: scale(1.2);
 }
 
-/* Carte seule : fond crème, fonds de carte chauds ; marine et corail pour les repères et commandes */
+/* Carte seule : style « Google Maps » (gris très clair, parcs verts, eau bleue, routes claires) ;
+   marine et corail pour les repères et commandes. Tuiles OSM adoucies par filtre (aucun service ajouté). */
 .leaflet-container {
-  background: var(--ink) !important;
+  background: #f1efec !important;
 }
 .leaflet-tile-pane {
-  filter: grayscale(0.9) sepia(0.28) contrast(0.95) brightness(1.02);
+  filter: saturate(0.55) brightness(1.07) contrast(0.88);
 }
 .leaflet-control-attribution {
   background: rgb(243 237 224 / 0.88) !important;
