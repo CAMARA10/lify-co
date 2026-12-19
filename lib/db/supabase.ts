@@ -10,8 +10,17 @@ const BUCKET = "photos";
  * (jamais exposée au navigateur : pas de préfixe NEXT_PUBLIC_).
  */
 export function createSupabaseRepo(url: string, serviceKey: string): Repo {
+  // Next.js regroupe les requêtes GET identiques d'un même rendu (même une réponse en erreur est mémorisée) :
+  // sans identifiant unique, une reprise renverrait la même erreur sans jamais atteindre la base.
+  let rid = 0;
+  const fetchUnique: typeof fetch = (input, init) => {
+    const headers = new Headers(init?.headers);
+    headers.set("x-rid", String(++rid));
+    return fetch(input, { ...init, headers, cache: "no-store" });
+  };
   const sb = createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: fetchUnique },
   });
 
   function lire<T>(contexte: string, res: { data: T | null; error: { message: string } | null }, repli: T): T {
@@ -21,6 +30,23 @@ export function createSupabaseRepo(url: string, serviceKey: string): Repo {
     }
     return res.data ?? repli;
   }
+  /**
+   * Lecture avec reprise : une erreur passagère de Supabase (projet gratuit réveillé, coupure réseau brève)
+   * ne doit pas se transformer en « liste vide ». 3 essais espacés avant de se rabattre sur le repli.
+   */
+  async function lireR<T>(
+    contexte: string,
+    requete: () => PromiseLike<{ data: T | null; error: { message: string } | null }>,
+    repli: T,
+  ): Promise<T> {
+    let res = await requete();
+    for (let essai = 1; res.error && essai < 3; essai++) {
+      console.warn(`[supabase] ${contexte} : ${res.error.message} (nouvel essai ${essai}/2)`);
+      await new Promise((r) => setTimeout(r, 300 * essai));
+      res = await requete();
+    }
+    return lire(contexte, res, repli);
+  }
   function ecrire(contexte: string, error: { message: string } | null) {
     if (error) throw new Error(`[supabase] ${contexte} : ${error.message}`);
   }
@@ -29,22 +55,26 @@ export function createSupabaseRepo(url: string, serviceKey: string): Repo {
     mode: "supabase",
 
     async getVilles() {
-      return lire("villes", await sb.from("villes").select("id, nom, slug, lat, lng").order("nom"), [] as Ville[]);
+      return lireR("villes", () => sb.from("villes").select("id, nom, slug, lat, lng").order("nom"), [] as Ville[]);
     },
     async getVilleBySlug(slug) {
-      const res = await sb.from("villes").select("id, nom, slug, lat, lng").eq("slug", slug).maybeSingle();
-      return lire("ville", res, null as Ville | null);
+      return lireR("ville", () => sb.from("villes").select("id, nom, slug, lat, lng").eq("slug", slug).maybeSingle(), null as Ville | null);
     },
 
     async listCouturiers(opts = {}) {
-      let q = sb.from("couturiers").select("*").order("nom");
-      if (opts.villeId) q = q.eq("ville_id", opts.villeId);
-      if (opts.publishedOnly) q = q.eq("statut", "publié");
-      return lire("couturiers", await q, [] as Couturier[]);
+      return lireR(
+        "couturiers",
+        () => {
+          let q = sb.from("couturiers").select("*").order("nom");
+          if (opts.villeId) q = q.eq("ville_id", opts.villeId);
+          if (opts.publishedOnly) q = q.eq("statut", "publié");
+          return q;
+        },
+        [] as Couturier[],
+      );
     },
     async getCouturierBySlug(villeId, slug) {
-      const res = await sb.from("couturiers").select("*").eq("ville_id", villeId).eq("slug", slug).maybeSingle();
-      return lire("couturier", res, null as Couturier | null);
+      return lireR("couturier", () => sb.from("couturiers").select("*").eq("ville_id", villeId).eq("slug", slug).maybeSingle(), null as Couturier | null);
     },
     async getCouturierById(id) {
       const res = await sb.from("couturiers").select("*").eq("id", id).maybeSingle();

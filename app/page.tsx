@@ -17,6 +17,9 @@ export default async function HomePage() {
     .concat(tous.filter((c) => c.niveau_recommandation !== "coup de cœur"))
     .slice(0, 3);
   const nombreParVille = (id: string) => tous.filter((c) => c.ville_id === id).length;
+  // Des couturiers sans aucune ville : lecture dégradée (la base n'a pas répondu à la requête des villes).
+  // On l'affiche franchement plutôt que « Aucune ville disponible », et on évite les liens sans adresse de ville.
+  const lectureDegradee = villes.length === 0 && tous.length > 0;
 
   return (
     <main className="flex-1">
@@ -57,8 +60,20 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {lectureDegradee && (
+        <section className="mx-auto max-w-5xl px-6 pt-14" role="alert">
+          <div className="tag-card">
+            <p className="font-semibold">Données momentanément indisponibles</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              Les villes n&apos;ont pas pu être chargées. Rechargez la page dans un instant.
+            </p>
+            <Link href="/" className="btn btn--ghost mt-4 inline-block">Recharger</Link>
+          </div>
+        </section>
+      )}
+
       {/* Carte : recherche directe depuis l'accueil */}
-      {tous.length > 0 && (
+      {tous.length > 0 && !lectureDegradee && (
         <section className="mx-auto max-w-5xl px-6 pt-14" aria-labelledby="carte-accueil">
           <h2 id="carte-accueil" className="eyebrow text-ink-soft">Trouver un couturier près de vous</h2>
           <p className="mt-2 mb-5 text-sm text-ink-soft">
@@ -72,7 +87,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-5xl px-6 py-14">
         <h2 className="eyebrow text-ink-soft">Villes disponibles</h2>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {villes.length === 0 && (
+          {villes.length === 0 && !lectureDegradee && (
             <p className="text-sm text-ink-soft">
               Aucune ville disponible pour le moment.
             </p>
@@ -89,7 +104,7 @@ export default async function HomePage() {
       </section>
 
       {/* Couturiers mis en avant */}
-      {couturiers.length > 0 && (
+      {couturiers.length > 0 && !lectureDegradee && (
         <section className="mx-auto max-w-5xl px-6 pb-20">
           <h2 className="eyebrow text-ink-soft">Sélection Lify&amp;Co</h2>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
