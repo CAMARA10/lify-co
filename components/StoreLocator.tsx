@@ -156,7 +156,7 @@ export default function StoreLocator({
               autoComplete="off"
               enterKeyHint="search"
               style={{ outline: "none" }}
-              className="w-full rounded-sm border border-line-strong bg-surface/95 py-3 pl-11 pr-10 text-sm text-ink placeholder:text-ink-soft focus:border-coral focus:ring-2 focus:ring-coral/40 [&::-webkit-search-cancel-button]:appearance-none"
+              className="w-full rounded-sm border border-ink bg-canvas py-3 shadow-[0_2px_8px_rgb(20_33_61/0.4)] pl-11 pr-10 text-sm text-ink placeholder:text-ink-soft focus:border-coral focus:ring-2 focus:ring-coral/40 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {recherche && (
               <button

@@ -146,10 +146,10 @@ h3 {
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--canvas);
-  border: 2px solid var(--canvas);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  background: var(--canvas);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px 6px rgb(20 33 61 / 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,25 +159,31 @@ h3 {
 .lify-pin--actif {
   background: var(--coral);
   color: var(--canvas);
+  border-color: var(--canvas);
   transform: scale(1.2);
 }
 
-/* Carte sombre, teintée marine : les repères crème et corail ressortent */
+/* Carte seule : fond crème, fonds de carte chauds ; marine et corail pour les repères et commandes */
 .leaflet-container {
-  background: var(--canvas) !important;
+  background: var(--ink) !important;
 }
 .leaflet-tile-pane {
-  filter: grayscale(1) invert(1) brightness(0.78) contrast(1.05);
+  filter: grayscale(0.9) sepia(0.28) contrast(0.95) brightness(1.02);
 }
 .leaflet-control-attribution {
-  background: rgb(20 33 61 / 0.85) !important;
-  color: var(--ink-soft) !important;
+  background: rgb(243 237 224 / 0.88) !important;
+  color: var(--canvas) !important;
 }
 .leaflet-control-attribution a {
-  color: var(--ink) !important;
+  color: var(--canvas) !important;
+  text-decoration: underline;
+}
+.leaflet-bar {
+  border: 1.5px solid var(--canvas) !important;
+  box-shadow: 0 2px 6px rgb(20 33 61 / 0.35) !important;
 }
 .leaflet-bar a {
-  background: var(--surface) !important;
+  background: var(--canvas) !important;
   color: var(--ink) !important;
   border-color: var(--line-strong) !important;
 }
