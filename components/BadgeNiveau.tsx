@@ -23,7 +23,7 @@ const STYLES: Record<Niveau, { classe: string; libelle: string; icone: ReactElem
     ),
   },
   "coup de cœur": {
-    classe: "bg-coral text-canvas",
+    classe: "bg-coral text-on-coral",
     libelle: "Coup de cœur",
     icone: (
       <path d="M19.5 12.6 12 20l-7.5-7.4a5 5 0 0 1 7.5-6.6 5 5 0 0 1 7.5 6.6Z" />

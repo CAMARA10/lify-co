@@ -30,10 +30,10 @@ export default async function HomePage() {
     <main className="flex-1">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line bg-canvas text-ink">
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-coral opacity-40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-coral opacity-15 blur-3xl" />
         <svg
           aria-hidden
-          className="absolute inset-0 h-full w-full text-white opacity-[0.07]"
+          className="absolute inset-0 h-full w-full text-ink opacity-[0.03]"
           viewBox="0 0 200 200"
           preserveAspectRatio="xMidYMid slice"
         >

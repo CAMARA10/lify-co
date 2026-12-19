@@ -87,21 +87,21 @@ export default async function FichePage({
         <section className="mt-8" aria-label="Infos pratiques">
           <h2 className="eyebrow">Infos pratiques</h2>
           <div className="mt-3 grid gap-0 overflow-hidden rounded-sm border border-coral bg-surface sm:grid-cols-2">
-            <div className="flex flex-col justify-between gap-4 bg-coral p-5 text-canvas">
+            <div className="flex flex-col justify-between gap-4 bg-coral p-5 text-on-coral">
               <div>
                 {ouverture && (
                   <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest">
-                    <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${ouverture.ouvert ? "bg-canvas" : "border border-canvas"}`} />
+                    <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${ouverture.ouvert ? "bg-on-coral" : "border border-on-coral"}`} />
                     {ouverture.texte}
                   </p>
                 )}
                 {c.adresse && (
                   <p className="mt-4 text-lg font-semibold leading-snug">{c.adresse}</p>
                 )}
-                {c.quartier && <p className="mt-1 text-sm text-canvas">{c.quartier}</p>}
+                {c.quartier && <p className="mt-1 text-sm text-on-coral">{c.quartier}</p>}
               </div>
               {itineraire && (
-                <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn !border-canvas !bg-canvas !text-ink hover:!border-ink hover:!bg-ink hover:!text-canvas">
+                <a href={itineraire} target="_blank" rel="noopener noreferrer" className="btn !border-on-coral !bg-on-coral !text-ink hover:!border-ink hover:!bg-ink hover:!text-canvas">
                   Itinéraire ↗
                 </a>
               )}

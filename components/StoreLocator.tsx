@@ -87,7 +87,7 @@ export default function StoreLocator({
               onClick={() => choisir(v.id)}
               aria-pressed={filtre === v.id}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
-                filtre === v.id ? "border-coral bg-coral text-canvas" : "border-line text-ink hover:border-ink"
+                filtre === v.id ? "border-coral bg-coral text-on-coral" : "border-line text-ink hover:border-ink"
               }`}
             >
               {v.nom}
@@ -116,7 +116,7 @@ export default function StoreLocator({
               >
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-semibold">
-                    <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-canvas">{i + 1}</span>
+                    <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-on-coral">{i + 1}</span>
                     {c.nom}
                   </h3>
                   <BadgeNiveau niveau={c.niveau_recommandation} />
