@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Couturier } from "@/lib/types";
 import Motif from "./Motif";
+import BadgeNiveau, { cadreNiveau } from "./BadgeNiveau";
 
 export default function CouturierCard({
   couturier,
@@ -10,7 +11,7 @@ export default function CouturierCard({
   villeSlug: string;
 }) {
   return (
-    <Link href={`/${villeSlug}/${couturier.slug}`} className="tag-card block hover:border-accent transition-colors">
+    <Link href={`/${villeSlug}/${couturier.slug}`} className={`tag-card block hover:!border-accent transition-colors ${cadreNiveau(couturier.niveau_recommandation)}`}>
       <div className="mb-3 h-20 overflow-hidden rounded-sm">
         {couturier.photos[0] ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -21,9 +22,7 @@ export default function CouturierCard({
       </div>
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-semibold text-ink">{couturier.nom}</h3>
-        <span className="shrink-0 rounded-sm bg-coral px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-canvas">
-          {couturier.niveau_recommandation}
-        </span>
+        <BadgeNiveau niveau={couturier.niveau_recommandation} />
       </div>
       {couturier.quartier && <p className="mt-1 text-xs text-ink-soft">{couturier.quartier}</p>}
       <div className="mt-2 flex flex-wrap gap-1.5">

@@ -17,6 +17,11 @@ export default async function HomePage() {
     .concat(tous.filter((c) => c.niveau_recommandation !== "coup de cœur"))
     .slice(0, 3);
   const nombreParVille = (id: string) => tous.filter((c) => c.ville_id === id).length;
+  const parNiveau = (id: string) => {
+    const liste = tous.filter((c) => c.ville_id === id);
+    const n = (niveau: string) => liste.filter((c) => c.niveau_recommandation === niveau).length;
+    return { coeur: n("coup de cœur"), recommande: n("recommandé"), selection: n("sélection") };
+  };
   // Des couturiers sans aucune ville : lecture dégradée (la base n'a pas répondu à la requête des villes).
   // On l'affiche franchement plutôt que « Aucune ville disponible », et on évite les liens sans adresse de ville.
   const lectureDegradee = villes.length === 0 && tous.length > 0;
@@ -93,10 +98,49 @@ export default async function HomePage() {
             </p>
           )}
           {villes.map((ville) => (
-            <Link key={ville.id} href={`/${ville.slug}`} className="tag-card block hover:border-accent transition-colors">
-              <span className="text-lg font-semibold">{ville.nom}</span>
-              <span className="block mt-1 text-sm text-ink-soft">
-                {nombreParVille(ville.id)} couturier{nombreParVille(ville.id) > 1 ? "s" : ""} · Voir la carte →
+            <Link
+              key={ville.id}
+              href={`/${ville.slug}`}
+              className="tag-card block transition-colors hover:!border-accent"
+              aria-label={`${ville.nom} : ${nombreParVille(ville.id)} couturier${nombreParVille(ville.id) > 1 ? "s" : ""}. Voir les couturiers`}
+            >
+              <span className="block text-2xl font-semibold">{ville.nom}</span>
+              <span className="mt-3 flex items-baseline gap-2">
+                <span className="text-3xl font-semibold text-coral">{nombreParVille(ville.id)}</span>
+                <span className="text-sm text-ink-soft">couturier{nombreParVille(ville.id) > 1 ? "s" : ""}</span>
+              </span>
+              {nombreParVille(ville.id) > 0 && (
+                <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
+                  {(() => {
+                    const p = parNiveau(ville.id);
+                    return (
+                      <>
+                        {p.coeur > 0 && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span aria-hidden className="h-2 w-2 rounded-full bg-coral" />
+                            {p.coeur} coup{p.coeur > 1 ? "s" : ""} de cœur
+                          </span>
+                        )}
+                        {p.recommande > 0 && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span aria-hidden className="h-2 w-2 rounded-full bg-ink" />
+                            {p.recommande} recommandé{p.recommande > 1 ? "s" : ""}
+                          </span>
+                        )}
+                        {p.selection > 0 && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span aria-hidden className="h-2 w-2 rounded-full border border-ink-soft" />
+                            {p.selection} sélection
+                          </span>
+                        )}
+                      </>
+                    );
+                  })()}
+                </span>
+              )}
+              <span className="mt-4 flex items-center justify-between text-sm font-medium text-coral">
+                Voir les couturiers
+                <span aria-hidden>→</span>
               </span>
             </Link>
           ))}

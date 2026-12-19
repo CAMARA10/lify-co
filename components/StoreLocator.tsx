@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Couturier, Ville } from "@/lib/types";
+import BadgeNiveau, { cadreNiveau } from "./BadgeNiveau";
 
 // Leaflet touche à `window` : la carte n'est rendue que côté navigateur (CSR).
 const MapView = dynamic(() => import("./MapView"), {
@@ -110,7 +111,7 @@ export default function StoreLocator({
           return (
             <li key={c.id} ref={(el) => { refs.current[c.id] = el; }}>
               <div
-                className={`tag-card cursor-pointer transition-colors ${actif ? "!border-accent bg-accent-soft/40" : "hover:border-accent"}`}
+                className={`tag-card cursor-pointer transition-colors ${cadreNiveau(c.niveau_recommandation)} ${actif ? "!border-accent bg-accent-soft/40" : "hover:!border-accent"}`}
                 onClick={() => setSelectedId(c.id)}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -118,9 +119,7 @@ export default function StoreLocator({
                     <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-canvas">{i + 1}</span>
                     {c.nom}
                   </h3>
-                  <span className="shrink-0 rounded-sm bg-coral px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-canvas">
-                    {c.niveau_recommandation}
-                  </span>
+                  <BadgeNiveau niveau={c.niveau_recommandation} />
                 </div>
                 {c.quartier && <p className="mt-1 text-xs text-ink-soft">{c.quartier}</p>}
                 <div className="mt-2 flex flex-wrap gap-1.5">

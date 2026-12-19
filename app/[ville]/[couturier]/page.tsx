@@ -8,6 +8,7 @@ import LikeButton from "@/components/LikeButton";
 import ShareButtons from "@/components/ShareButtons";
 import CommentForm from "@/components/CommentForm";
 import { analyserVideo } from "@/lib/video";
+import BadgeNiveau from "@/components/BadgeNiveau";
 
 export const dynamic = "force-dynamic";
 
@@ -57,9 +58,7 @@ export default async function FichePage({
           {personne && <p className="mt-1 text-ink">{personne}</p>}
           <p className="mt-1 text-ink-soft">{c.quartier?.includes(ville.nom) ? c.quartier : [c.quartier, ville.nom].filter(Boolean).join(" · ")}</p>
         </div>
-        <span className="rounded-sm bg-coral px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-canvas">
-          {c.niveau_recommandation}
-        </span>
+        <BadgeNiveau niveau={c.niveau_recommandation} grand />
       </div>
 
       <div className="mt-3 flex flex-wrap gap-1.5">

@@ -13,7 +13,9 @@ with sync_playwright() as p:
     errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto(B); 
     ok("home villes", pg.get_by_text("Paris").first.is_visible() and pg.get_by_text("Aubervilliers").first.is_visible())
-    ok("home compteur paris", "5 couturiers" in pg.inner_text("body"))
+    ok("home compteur paris", __import__("re").search(r"5\s+couturiers", pg.inner_text("body")) is not None)
+    ok("home : répartition par niveau sur la carte de ville", "coup de cœur" in pg.locator("a[aria-label^='Paris']").first.inner_text())
+    ok("fiches : badge de niveau avec libellé", pg.locator("text=Coup de cœur").count()>=1)
     ok("home : boutons Trouver à <ville>", pg.get_by_role("link",name="Trouver à Paris").is_visible())
     pg.wait_for_selector(".lify-pin", timeout=15000)
     tous=pg.locator(".lify-pin").count()
