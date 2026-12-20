@@ -118,7 +118,7 @@ Le couturier pro peut désormais modifier : prénom, nom, téléphone, ville, qu
   Contrastes mesurés : marine/crème 14,2:1, gris/crème 6,7:1, corail/crème 4,6:1 (corail/blanc 5,2:1), alerte/crème 6,2:1.
   `html { color-scheme: light }`. (Remplace la charte bêta 3 marine/crème/corail, jugée trop sombre.)
 - Carte Leaflet seule en clair, style proche de Google Maps (fond #f1efec, tuiles OSM adoucies : saturation 0,55) ; repères marine (`--navy`), repère actif corail, barre de recherche crème, zoom marine. Les tuiles CARTO publiques exigent désormais une clé API (testé le 19/12/2026) : un fond plus fidèle passerait par Mapbox/MapTiler (service à valider).
-- Typo : Montserrat (variable) pour les titres et le texte, Barlow Condensed gras pour le logotype. Dépendances : `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`.
+- Typo : **Fraunces** (variable, licence OFL, validée le 20/12/2026) pour les titres h1–h3 et la classe `.titre` ; Montserrat (variable) pour le texte et les surtitres ; Barlow Condensed gras pour le logotype. Dépendances : `@fontsource-variable/fraunces`, `@fontsource-variable/montserrat`, `@fontsource/barlow-condensed`. « Super Adorable » écartée (police cartoon, licence commerciale floue).
 - Boutons `.btn` (corail, texte blanc ; survol marine) / `.btn--ghost` (CSS non layered : surcharge via modificateurs `!`).
 - Fiche couturier : carrousel de photos dans un cadre unique, boutons Contacter / Itinéraire, bloc « Infos pratiques »
   (statut ouvert/fermé à l'heure de Paris, adresse, horaires du jour repérés), vidéo, partage, témoignages, commentaires.

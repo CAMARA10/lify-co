@@ -104,9 +104,9 @@ export default async function HomePage() {
               className="tag-card block transition-colors hover:!border-accent"
               aria-label={`${ville.nom} : ${nombreParVille(ville.id)} couturier${nombreParVille(ville.id) > 1 ? "s" : ""}. Voir les couturiers`}
             >
-              <span className="block text-2xl font-semibold">{ville.nom}</span>
+              <span className="titre block text-2xl font-semibold">{ville.nom}</span>
               <span className="mt-3 flex items-baseline gap-2">
-                <span className="text-3xl font-semibold text-coral">{nombreParVille(ville.id)}</span>
+                <span className="titre text-3xl font-semibold text-coral">{nombreParVille(ville.id)}</span>
                 <span className="text-sm text-ink-soft">couturier{nombreParVille(ville.id) > 1 ? "s" : ""}</span>
               </span>
               {nombreParVille(ville.id) > 0 && (

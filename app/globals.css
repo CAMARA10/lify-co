@@ -2,6 +2,7 @@
 /* Polices auto-hébergées (aucun appel à Google Fonts : plus rapide, conforme RGPD) */
 @import "@fontsource-variable/montserrat";
 @import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource-variable/fraunces/opsz.css";
 
 :root {
   /* Palette Lify&Co (bêta 4, « crème éditorial ») : fond crème, texte bleu marine, corail foncé en accent.
@@ -39,6 +40,7 @@
   --color-coral: var(--coral);
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-titre: "Fraunces Variable", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -52,8 +54,17 @@ body {
 
 h1,
 h2,
-h3 {
-  letter-spacing: -0.015em;
+h3,
+.titre {
+  font-family: var(--font-titre);
+  letter-spacing: -0.01em;
+}
+
+/* Surtitres : restent en Montserrat, petites capitales espacées */
+h2.eyebrow,
+h3.eyebrow {
+  font-family: var(--font-sans);
+  letter-spacing: 0.18em;
 }
 
 /* Logo : mot-symbole condensé en gras, comme sur le dossier de présentation */
